@@ -18,7 +18,7 @@ public class EntrepriseController {
 
     private final EntrepriseService service;
 
-    public EntrepriseController(EntrepriseService service) {
+    public  EntrepriseController(EntrepriseService service) {
         this.service = service;
     }
 

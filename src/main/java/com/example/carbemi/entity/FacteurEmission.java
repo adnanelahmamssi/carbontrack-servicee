@@ -1,20 +1,23 @@
 package com.example.carbemi.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 
 @Entity
+@Table(name= "facteur_emission")
 public class FacteurEmission {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "id")
     private Long id;
+    @Column(name = "nom")
     private String nom;
+    @Column(name = "source")
     private String source;
+    @Column(name = "unite")
     private String unite;
+    @Column(name = "ratio")
     private BigDecimal ratio;
 
     public FacteurEmission() {

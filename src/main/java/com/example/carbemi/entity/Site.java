@@ -8,14 +8,18 @@ import java.util.UUID;
 
 
 @Entity
+@Table(name = "site")
 public class Site {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "id")
     private UUID id;
 
+    @Column(name = "nom")
     private String nom;
 
+    @Column(name = "adresse")
     private String adresse;
 
     @ManyToOne

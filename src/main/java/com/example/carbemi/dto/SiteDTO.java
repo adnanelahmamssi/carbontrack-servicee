@@ -1,7 +1,6 @@
 package com.example.carbemi.dto;
 
 
-import lombok.Data;
 
 import java.util.UUID;
 
