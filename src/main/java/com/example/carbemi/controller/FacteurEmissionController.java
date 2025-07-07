@@ -3,14 +3,14 @@ package com.example.carbemi.controller;
 import com.example.carbemi.dto.FacteurEmissionCreateDTO;
 import com.example.carbemi.dto.FacteurEmissionDTO;
 import com.example.carbemi.entity.FacteurEmission;
+import com.example.carbemi.exception.ErrorCodes;
+import com.example.carbemi.exception.NotFoundException;
 import com.example.carbemi.mapper.FacteurEmissionMapper;
 import com.example.carbemi.service.FacteurEmissionService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @RestController
@@ -25,44 +25,25 @@ public class FacteurEmissionController {
 
     @GetMapping
     public List<FacteurEmissionDTO> getAll() {
-        // java 7
-
-       /* List<FacteurEmission> all = service.findAll();
-          List<FacteurEmissionDTO> result = new ArrayList<>();
-          for (FacteurEmission facteurEmission : all) {
-              FacteurEmissionDTO dto = FacteurEmissionMapper.toDTO(facteurEmission);
-              result.add(dto);
-          }
-          return result;*/
-
-        // java 8
         return service.findAll().stream()
-//                .map(facteurEmission -> {
-//                   System.out.println("xxxx");
-//                   return FacteurEmissionMapper.toDTO(facteurEmission);
-//                })  //TODO la manière classique avec accolades et return parceque plusieurs lignes de traitement 39 et 40
-//
-//                .map(facteurEmission -> FacteurEmissionMapper.toDTO(facteurEmission))  //TODO la manière classique sans accolades sans return
-
-                //TODO map ??  MAP SUR UN STREAM transforme tout élement du stream (boucler et transformer)
-                .map(FacteurEmissionMapper::toDTO)   //TODO method reference
+                .map(FacteurEmissionMapper::toDTO)
                 .collect(Collectors.toList());
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<FacteurEmissionDTO> getById(@PathVariable Long id) {
         return service.findById(id)
-                //TODO MAP SUR OPTIONAL
-                .map(FacteurEmissionMapper::toDTO) //TODO on suppose que findById != Optional.empty() , (optional 3amr)
+                .map(FacteurEmissionMapper::toDTO)
                 .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build()); //TODO  si Optional.empty() c'est à dire FacteurEmission est null
+                .orElseThrow(() ->
+                         new NotFoundException(ErrorCodes.FACTEUR_EMISSION_NOT_FOUND,"Facteur emission introuvable pour id %s".formatted(id)));
     }
 
     @PostMapping
-    public FacteurEmissionDTO create(@RequestBody FacteurEmissionCreateDTO dto) {
+    public ResponseEntity<FacteurEmissionDTO> create(@RequestBody FacteurEmissionCreateDTO dto) {
         FacteurEmission entity = FacteurEmissionMapper.toCreateEntity(dto);
         FacteurEmission saved = service.save(entity);
-        return FacteurEmissionMapper.toDTO(saved);
+        return ResponseEntity.ok(FacteurEmissionMapper.toDTO(saved));
     }
 
     @PutMapping("/{id}")
@@ -71,19 +52,21 @@ public class FacteurEmissionController {
                 .map(existing -> {
                     dto.setId(id);
                     FacteurEmission updated = service.save(FacteurEmissionMapper.toEntity(dto));
-                    return ResponseEntity.ok(FacteurEmissionMapper.toDTO(updated));
+                    return FacteurEmissionMapper.toDTO(updated);
                 })
-                .orElse(ResponseEntity.notFound().build());
-
+                .map(ResponseEntity::ok)
+                .orElseThrow(() ->
+                         new NotFoundException(ErrorCodes.FACTEUR_EMISSION_NOT_FOUND,"Facteur emission introuvable pour id %s".formatted(id)));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
-        if (service.findById(id).isPresent()) {
-            service.deleteById(id);
-            return ResponseEntity.ok().build();
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+        return service.findById(id)
+                .map(existing -> {
+                    service.deleteById(id);
+                    return ResponseEntity.ok().<Void>build();
+                })
+                .orElseThrow(() ->
+                         new NotFoundException(ErrorCodes.FACTEUR_EMISSION_NOT_FOUND,"Facteur emission introuvable pour id %s".formatted(id)));
     }
 }

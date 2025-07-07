@@ -1,11 +1,12 @@
 package com.example.carbemi.controller;
 
-
 import com.example.carbemi.dto.SiteCreateDTO;
-import com.example.carbemi.mapper.SiteMapper;
-import com.example.carbemi.service.SiteService;
 import com.example.carbemi.dto.SiteDTO;
 import com.example.carbemi.entity.Site;
+import com.example.carbemi.exception.ErrorCodes;
+import com.example.carbemi.exception.NotFoundException;
+import com.example.carbemi.mapper.SiteMapper;
+import com.example.carbemi.service.SiteService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -40,18 +41,26 @@ public class SiteController {
         return siteService.getSiteById(id)
                 .map(SiteMapper::toDTO)
                 .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+                .orElseThrow(() ->
+                         new NotFoundException(ErrorCodes.SITE_NOT_FOUND,"Site introuvable pour id %s".formatted(id)));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<SiteDTO> update(@PathVariable UUID id, @RequestBody SiteDTO dto) {
+        if (siteService.getSiteById(id).isEmpty()) {
+            throw new NotFoundException(ErrorCodes.SITE_NOT_FOUND,"Site introuvable pour id %s".formatted(id));
+        }
+        dto.setId(id);
         Site site = siteService.updateSite(id, dto);
         return ResponseEntity.ok(SiteMapper.toDTO(site));
     }
 
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable UUID id) {
-        siteService.deleteSite(id);
+    public ResponseEntity<Void> delete(@PathVariable UUID id) {
+        if (siteService.getSiteById(id).isPresent()) {
+            siteService.deleteSite(id);
+            return ResponseEntity.ok().build();
+        }
+        throw new NotFoundException(ErrorCodes.SITE_NOT_FOUND,"Site introuvable pour id %s".formatted(id));
     }
 }
-

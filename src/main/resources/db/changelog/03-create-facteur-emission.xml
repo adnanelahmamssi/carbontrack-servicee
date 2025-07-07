@@ -3,7 +3,7 @@
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
     <changeSet author="ayoub (generated)" id="1751842325651-1">
-        <createSequence incrementBy="50" sequenceName="facteur_emission_SEQ" startValue="1"/>
+        <createSequence incrementBy="50" sequenceName="facteur_emission_seq" startValue="1"/>
     </changeSet>
 
     <changeSet author="ayoub (generated)" id="1751842325651-3">

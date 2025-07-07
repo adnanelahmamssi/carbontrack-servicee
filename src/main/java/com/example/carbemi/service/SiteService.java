@@ -3,6 +3,7 @@ package com.example.carbemi.service;
 
 
 import com.example.carbemi.dto.SiteCreateDTO;
+import com.example.carbemi.exception.ServiceException;
 import com.example.carbemi.mapper.SiteMapper;
 import com.example.carbemi.dto.SiteDTO;
 import com.example.carbemi.entity.Entreprise;
@@ -27,6 +28,12 @@ public class SiteService {
     public Site createSite(SiteCreateDTO dto) {
         Entreprise entreprise = entrepriseService.findById(dto.getEntrepriseId())
                 .orElseThrow();
+
+        int size = entreprise.getSites().size();
+
+        if( size>3 ){
+            throw new ServiceException("MAX_SITES_ATTEINT","Nombre de sites maximal atteint");
+        }
         Site site = SiteMapper.toCreateEntity(dto, entreprise);
         return siteRepository.save(site);
     }

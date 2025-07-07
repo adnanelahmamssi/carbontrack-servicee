@@ -1,13 +1,14 @@
 package com.example.carbemi.controller;
 
-
 import com.example.carbemi.dto.EntrepriseCreateDTO;
 import com.example.carbemi.dto.EntrepriseDTO;
 import com.example.carbemi.entity.Entreprise;
+import com.example.carbemi.exception.ErrorCodes;
+import com.example.carbemi.exception.NotFoundException;
 import com.example.carbemi.mapper.EntrepriseMapper;
+import com.example.carbemi.service.EntrepriseService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import com.example.carbemi.service.EntrepriseService;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -41,7 +42,7 @@ public class EntrepriseController {
         return service.findById(id)
                 .map(EntrepriseMapper::toDTO)
                 .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+                .orElseThrow(() -> new NotFoundException(ErrorCodes.ENTREPRISE_NOT_FOUND,"Entreprise introuvable pour id %s".formatted(id)));
     }
 
     @PutMapping("/{id}")
@@ -52,7 +53,7 @@ public class EntrepriseController {
                     Entreprise updated = service.save(EntrepriseMapper.toEntity(dto));
                     return ResponseEntity.ok(EntrepriseMapper.toDTO(updated));
                 })
-                .orElse(ResponseEntity.notFound().build());
+                .orElseThrow(() -> new NotFoundException(ErrorCodes.ENTREPRISE_NOT_FOUND,"Entreprise introuvable pour id %s".formatted(id)));
     }
 
     @DeleteMapping("/{id}")
@@ -60,9 +61,7 @@ public class EntrepriseController {
         if (service.findById(id).isPresent()) {
             service.deleteById(id);
             return ResponseEntity.ok().build();
-        } else {
-            return ResponseEntity.notFound().build();
         }
+        throw new  NotFoundException(ErrorCodes.ENTREPRISE_NOT_FOUND,"Entreprise introuvable pour id %s".formatted(id));
     }
 }
-
