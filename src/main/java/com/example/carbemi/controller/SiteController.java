@@ -7,6 +7,7 @@ import com.example.carbemi.exception.ErrorCodes;
 import com.example.carbemi.exception.NotFoundException;
 import com.example.carbemi.mapper.SiteMapper;
 import com.example.carbemi.service.SiteService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,7 +25,7 @@ public class SiteController {
     }
 
     @PostMapping
-    public SiteDTO create(@RequestBody SiteCreateDTO dto) {
+    public SiteDTO create(@Valid @RequestBody SiteCreateDTO dto) {
         Site site = siteService.createSite(dto);
         return SiteMapper.toDTO(site);
     }

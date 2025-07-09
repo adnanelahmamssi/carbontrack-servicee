@@ -7,6 +7,7 @@ import com.example.carbemi.exception.ErrorCodes;
 import com.example.carbemi.exception.NotFoundException;
 import com.example.carbemi.mapper.RapportMensuelMapper;
 import com.example.carbemi.service.RapportMensuelService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,7 +25,7 @@ public class RapportMensuelController {
     }
 
     @PostMapping
-    public RapportMensuelDTO create(@RequestBody RapportMensuelCreateDTO dto) {
+    public RapportMensuelDTO create(@Valid @RequestBody RapportMensuelCreateDTO dto) {
         RapportMensuel rapport = service.create(dto);
         return RapportMensuelMapper.toDTO(rapport);
     }

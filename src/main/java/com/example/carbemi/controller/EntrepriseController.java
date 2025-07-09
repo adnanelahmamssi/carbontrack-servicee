@@ -7,6 +7,7 @@ import com.example.carbemi.exception.ErrorCodes;
 import com.example.carbemi.exception.NotFoundException;
 import com.example.carbemi.mapper.EntrepriseMapper;
 import com.example.carbemi.service.EntrepriseService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,7 +25,7 @@ public class EntrepriseController {
     }
 
     @PostMapping
-    public EntrepriseDTO create(@RequestBody EntrepriseCreateDTO entrepriseDto) {
+    public EntrepriseDTO create(@Valid @RequestBody EntrepriseCreateDTO entrepriseDto) {
         Entreprise entreprise = EntrepriseMapper.toCreateEntity(entrepriseDto);
         Entreprise saved = service.save(entreprise);
         return EntrepriseMapper.toDTO(saved);
