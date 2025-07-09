@@ -16,6 +16,7 @@ public class Entreprise {
     @Column(name = "id")
     private UUID id;
 
+
     @Column(name = "nom")
     private String nom;
 
