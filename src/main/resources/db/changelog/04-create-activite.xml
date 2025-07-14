@@ -3,34 +3,24 @@
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
             http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.3.xsd">
-
-    <changeSet id="04" author="Mohammed Lahkim">
-        <createTable tableName="activite">
+    <changeSet author="ayoub (generated)" id="1752529918752-1">
+            <createTable tableName="activite">
             <column name="id" type="UUID">
-                <constraints primaryKey="true" nullable="false"/>
+                <constraints nullable="false" primaryKey="true" primaryKeyName="activitePK"/>
             </column>
+            <column name="date" type="date"/>
             <column name="type" type="VARCHAR(255)"/>
             <column name="unite" type="VARCHAR(255)"/>
-            <column name="valeur" type="NUMERIC(15,6)"/>
-            <column name="date" type="DATE"/>
+            <column name="valeur" type="numeric(38, 2)"/>
+            <column name="facteur_emission_id" type="BIGINT"/>
             <column name="site_id" type="UUID"/>
-            <column name="facteur_emission_id" type="VARCHAR(255)"/>
         </createTable>
+    </changeSet>
 
-        <addForeignKeyConstraint
-                baseTableName="activite"
-                baseColumnNames="site_id"
-                referencedTableName="site"
-                referencedColumnNames="id"
-                constraintName="fk_activite_site"
-                onDelete="SET NULL"/>
-
-        <addForeignKeyConstraint
-                baseTableName="activite"
-                baseColumnNames="facteur_emission_id"
-                referencedTableName="facteur_emission"
-                referencedColumnNames="id"
-                constraintName="fk_activite_facteur_emission"
-                onDelete="SET NULL"/>
+    <changeSet author="ayoub (generated)" id="1752529918752-5">
+        <addForeignKeyConstraint baseColumnNames="facteur_emission_id" baseTableName="activite" constraintName="FK1j05soauovl6lvo53inb10qyo" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="facteur_emission" validate="true"/>
+    </changeSet>
+    <changeSet author="ayoub (generated)" id="1752529918752-6">
+        <addForeignKeyConstraint baseColumnNames="site_id" baseTableName="activite" constraintName="FKbv1ygj17wmgwbu5hjip70bgmr" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="site" validate="true"/>
     </changeSet>
 </databaseChangeLog>

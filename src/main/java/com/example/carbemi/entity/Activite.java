@@ -8,8 +8,10 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 @Entity
+@Table(name = "activite")
 public class Activite {
     @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID id;
     @Enumerated(EnumType.STRING)
     private ActiviteType type;
