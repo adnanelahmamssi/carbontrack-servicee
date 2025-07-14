@@ -8,7 +8,7 @@ import java.time.LocalDate;
 import java.time.YearMonth;
 
 @Entity
-@Table(name="RapportMensuel")
+@Table(name="rapport_mensuel")
 public class RapportMensuel {
 
     @Id

@@ -5,12 +5,16 @@ import com.example.carbemi.dto.RapportMensuelDTO;
 import com.example.carbemi.entity.Entreprise;
 import com.example.carbemi.entity.RapportMensuel;
 
+import java.time.format.DateTimeFormatter;
+
 public class RapportMensuelMapper {
+    public static final DateTimeFormatter DTF = DateTimeFormatter.ofPattern("yyyy-MM");
 
     public static RapportMensuelDTO toDTO(RapportMensuel r) {
         RapportMensuelDTO dto = new RapportMensuelDTO();
         dto.setId(r.getId());
         dto.setMonth(r.getMonth());
+        dto.setYearMonth(DTF.format(r.getMonth()));
         dto.setTotalCO2(r.getTotalCO2());
         if (r.getEntreprise() != null) {
             dto.setEntrepriseId(r.getEntreprise().getId());

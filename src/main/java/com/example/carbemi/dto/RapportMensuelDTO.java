@@ -8,12 +8,16 @@ import jakarta.persistence.ManyToOne;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 public class RapportMensuelDTO {
+
     private Long id;
 
     private LocalDate month;
+
+    private String  yearMonth;
 
     private UUID entrepriseId;
 
@@ -57,5 +61,13 @@ public class RapportMensuelDTO {
 
     public void setTotalCO2(BigDecimal totalCO2) {
         this.totalCO2 = totalCO2;
+    }
+
+    public String getYearMonth() {
+        return yearMonth;
+    }
+
+    public void setYearMonth(String yearMonth) {
+        this.yearMonth = yearMonth;
     }
 }

@@ -1,0 +1,20 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet author="ayoub (generated)" id="1752532750711-9">
+        <createTable tableName="rapport_mensuel">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="RapportMensuelPK"/>
+            </column>
+            <column name="mois" type="date">
+                <constraints nullable="false"/>
+            </column>
+            <column name="total_co2" type="numeric(10, 2)"/>
+            <column name="entreprise_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="ayoub (generated)" id="1752532750711-10">
+        <addForeignKeyConstraint baseColumnNames="entreprise_id" baseTableName="rapport_mensuel" constraintName="FKg2thnleff12f1cyq2ngwc1b3g" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="entreprise" validate="true"/>
+    </changeSet>
+</databaseChangeLog>
