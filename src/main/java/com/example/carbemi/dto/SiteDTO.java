@@ -1,51 +1,45 @@
 package com.example.carbemi.dto;
 
-
-
 import java.util.UUID;
-
-
 
 public class SiteDTO {
 
-    private UUID id;
-    private String nom;
-    private String adresse;
-    private UUID entrepriseId;
+  private UUID id;
+  private String nom;
+  private String adresse;
+  private UUID entrepriseId;
 
-    public SiteDTO() {
-    }
+  public SiteDTO() {}
 
-    public UUID getId() {
-        return id;
-    }
+  public UUID getId() {
+    return id;
+  }
 
-    public void setId(UUID id) {
-        this.id = id;
-    }
+  public void setId(UUID id) {
+    this.id = id;
+  }
 
-    public String getNom() {
-        return nom;
-    }
+  public String getNom() {
+    return nom;
+  }
 
-    public void setNom(String nom) {
-        this.nom = nom;
-    }
+  public void setNom(String nom) {
+    this.nom = nom;
+  }
 
-    public String getAdresse() {
-        return adresse;
-    }
+  public String getAdresse() {
+    return adresse;
+  }
 
-    public void setAdresse(String adresse) {
-        this.adresse = adresse;
-    }
+  public void setAdresse(String adresse) {
+    this.adresse = adresse;
+  }
 
-    public UUID getEntrepriseId() {
-        return entrepriseId;
-    }
+  public UUID getEntrepriseId() {
+    return entrepriseId;
+  }
 
-    public void setEntrepriseId(UUID entrepriseId) {
-        this.entrepriseId = entrepriseId;
-    }
+  public void setEntrepriseId(UUID entrepriseId) {
+    this.entrepriseId = entrepriseId;
+  }
 }
-

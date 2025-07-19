@@ -1,80 +1,82 @@
 package com.example.carbemi.entity;
 
 import jakarta.persistence.*;
-
 import java.math.BigDecimal;
 
 @Entity
-@Table(name= "facteur_emission")
+@Table(name = "facteur_emission")
 public class FacteurEmission {
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    @Column(name = "id")
-    private Long id;
-    @Column(name = "nom")
-    private String nom;
-    @Column(name = "source")
-    private String source;
-    @Column(name = "unite")
-    private String unite;
-    @Column(name = "ratio")
-    private BigDecimal ratio;
+  @Id
+  @GeneratedValue(strategy = GenerationType.AUTO)
+  @Column(name = "id")
+  private Long id;
 
-    public FacteurEmission() {
-    }
+  @Column(name = "nom")
+  private String nom;
 
-    public FacteurEmission(Long id, String nom, String source, String unite, BigDecimal ratio) {
-        this.id = id;
-        this.nom = nom;
-        this.source = source;
-        this.unite = unite;
-        this.ratio = ratio;
-    }
+  @Column(name = "source")
+  private String source;
 
-    public FacteurEmission(String nom, String source, String unite, BigDecimal ratio) {
-        this.nom = nom;
-        this.source = source;
-        this.unite = unite;
-        this.ratio = ratio;
-    }
+  @Column(name = "unite")
+  private String unite;
 
-    public Long getId() {
-        return id;
-    }
+  @Column(name = "ratio")
+  private BigDecimal ratio;
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+  public FacteurEmission() {}
 
-    public String getNom() {
-        return nom;
-    }
+  public FacteurEmission(Long id, String nom, String source, String unite, BigDecimal ratio) {
+    this.id = id;
+    this.nom = nom;
+    this.source = source;
+    this.unite = unite;
+    this.ratio = ratio;
+  }
 
-    public void setNom(String nom) {
-        this.nom = nom;
-    }
+  public FacteurEmission(String nom, String source, String unite, BigDecimal ratio) {
+    this.nom = nom;
+    this.source = source;
+    this.unite = unite;
+    this.ratio = ratio;
+  }
 
-    public String getSource() {
-        return source;
-    }
+  public Long getId() {
+    return id;
+  }
 
-    public void setSource(String source) {
-        this.source = source;
-    }
+  public void setId(Long id) {
+    this.id = id;
+  }
 
-    public String getUnite() {
-        return unite;
-    }
+  public String getNom() {
+    return nom;
+  }
 
-    public void setUnite(String unite) {
-        this.unite = unite;
-    }
+  public void setNom(String nom) {
+    this.nom = nom;
+  }
 
-    public BigDecimal getRatio() {
-        return ratio;
-    }
+  public String getSource() {
+    return source;
+  }
 
-    public void setRatio(BigDecimal ratio) {
-        this.ratio = ratio;
-    }
+  public void setSource(String source) {
+    this.source = source;
+  }
+
+  public String getUnite() {
+    return unite;
+  }
+
+  public void setUnite(String unite) {
+    this.unite = unite;
+  }
+
+  public BigDecimal getRatio() {
+    return ratio;
+  }
+
+  public void setRatio(BigDecimal ratio) {
+    this.ratio = ratio;
+  }
 }

@@ -1,9 +1,7 @@
 package com.example.carbemi.repository;
 
 import com.example.carbemi.entity.Activite;
+import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.util.UUID;
-
-public interface ActiviteRepo extends JpaRepository<Activite, UUID> {
-}
+public interface ActiviteRepo extends JpaRepository<Activite, UUID> {}
