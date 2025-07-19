@@ -1,12 +1,23 @@
 package com.example.carbemi.dto;
 
+import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 
 public class FacteurEmissionDTO {
+
     private Long id;
+
+    @NotBlank(message = "Le nom est obligatoire")
     private String nom;
+
+    @NotBlank(message = "La source est obligatoire")
     private String source;
+
+    @NotBlank(message = "L'unité est obligatoire")
     private String unite;
+
+    @NotNull(message = "Le ratio est obligatoire")
+    @DecimalMin(value = "0.0", inclusive = false, message = "Le ratio doit être positif")
     private BigDecimal ratio;
 
     public FacteurEmissionDTO() {}

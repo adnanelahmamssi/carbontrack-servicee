@@ -7,6 +7,7 @@ import com.example.carbemi.exception.ErrorCodes;
 import com.example.carbemi.exception.NotFoundException;
 import com.example.carbemi.mapper.FacteurEmissionMapper;
 import com.example.carbemi.service.FacteurEmissionService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,7 +26,8 @@ public class FacteurEmissionController {
 
     @GetMapping
     public List<FacteurEmissionDTO> getAll() {
-        return service.findAll().stream()
+        return service.findAll()
+                .stream()
                 .map(FacteurEmissionMapper::toDTO)
                 .collect(Collectors.toList());
     }
@@ -35,28 +37,27 @@ public class FacteurEmissionController {
         return service.findById(id)
                 .map(FacteurEmissionMapper::toDTO)
                 .map(ResponseEntity::ok)
-                .orElseThrow(() ->
-                         new NotFoundException(ErrorCodes.FACTEUR_EMISSION_NOT_FOUND,"Facteur emission introuvable pour id %s".formatted(id)));
+                .orElseThrow(() -> new NotFoundException(ErrorCodes.FACTEUR_EMISSION_NOT_FOUND,
+                        "Facteur émission introuvable pour id %s".formatted(id)));
     }
 
     @PostMapping
-    public ResponseEntity<FacteurEmissionDTO> create(@RequestBody FacteurEmissionCreateDTO dto) {
+    public ResponseEntity<FacteurEmissionDTO> create(@Valid @RequestBody FacteurEmissionCreateDTO dto) {
         FacteurEmission entity = FacteurEmissionMapper.toCreateEntity(dto);
         FacteurEmission saved = service.save(entity);
         return ResponseEntity.ok(FacteurEmissionMapper.toDTO(saved));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<FacteurEmissionDTO> update(@PathVariable Long id, @RequestBody FacteurEmissionDTO dto) {
+    public ResponseEntity<FacteurEmissionDTO> update(@PathVariable Long id, @Valid @RequestBody FacteurEmissionDTO dto) {
         return service.findById(id)
                 .map(existing -> {
                     dto.setId(id);
                     FacteurEmission updated = service.save(FacteurEmissionMapper.toEntity(dto));
-                    return FacteurEmissionMapper.toDTO(updated);
+                    return ResponseEntity.ok(FacteurEmissionMapper.toDTO(updated));
                 })
-                .map(ResponseEntity::ok)
-                .orElseThrow(() ->
-                         new NotFoundException(ErrorCodes.FACTEUR_EMISSION_NOT_FOUND,"Facteur emission introuvable pour id %s".formatted(id)));
+                .orElseThrow(() -> new NotFoundException(ErrorCodes.FACTEUR_EMISSION_NOT_FOUND,
+                        "Facteur émission introuvable pour id %s".formatted(id)));
     }
 
     @DeleteMapping("/{id}")
@@ -66,7 +67,7 @@ public class FacteurEmissionController {
                     service.deleteById(id);
                     return ResponseEntity.ok().<Void>build();
                 })
-                .orElseThrow(() ->
-                         new NotFoundException(ErrorCodes.FACTEUR_EMISSION_NOT_FOUND,"Facteur emission introuvable pour id %s".formatted(id)));
+                .orElseThrow(() -> new NotFoundException(ErrorCodes.FACTEUR_EMISSION_NOT_FOUND,
+                        "Facteur émission introuvable pour id %s".formatted(id)));
     }
 }

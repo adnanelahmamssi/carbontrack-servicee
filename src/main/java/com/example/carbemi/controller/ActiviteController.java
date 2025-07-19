@@ -7,6 +7,7 @@ import com.example.carbemi.exception.ErrorCodes;
 import com.example.carbemi.exception.NotFoundException;
 import com.example.carbemi.mapper.ActiviteMapper;
 import com.example.carbemi.service.ActiviteService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -27,7 +28,10 @@ public class ActiviteController {
 
     @GetMapping
     public List<ActiviteDTO> getAllActivites() {
-        return activiteService.getAllActivites().stream().map(ActiviteMapper::toDTO).collect(Collectors.toList());
+        return activiteService.getAllActivites()
+                .stream()
+                .map(ActiviteMapper::toDTO)
+                .collect(Collectors.toList());
     }
 
     @GetMapping("/{id}")
@@ -35,17 +39,18 @@ public class ActiviteController {
         return activiteService.findById(id)
                 .map(ActiviteMapper::toDTO)
                 .map(ResponseEntity::ok)
-                .orElseThrow(() -> new NotFoundException(ErrorCodes.ACTIVITE_NOT_FOUND,"Activite introuvable pour id %s".formatted(id)));
+                .orElseThrow(() -> new NotFoundException(ErrorCodes.ACTIVITE_NOT_FOUND,
+                        "Activité introuvable pour id %s".formatted(id)));
     }
 
     @PostMapping
-    public ActiviteDTO create(@RequestBody ActiviteCreateDTO activiteDto) {
+    public ResponseEntity<ActiviteDTO> create(@Valid @RequestBody ActiviteCreateDTO activiteDto) {
         Activite saved = activiteService.save(activiteDto);
-        return ActiviteMapper.toDTO(saved);
+        return ResponseEntity.ok(ActiviteMapper.toDTO(saved));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ActiviteDTO> update(@PathVariable UUID id, @RequestBody ActiviteDTO activiteDto) {
+    public ResponseEntity<ActiviteDTO> update(@PathVariable UUID id, @Valid @RequestBody ActiviteDTO activiteDto) {
         return activiteService.findById(id)
                 .map(existing -> {
                     activiteDto.setId(id);
@@ -64,6 +69,4 @@ public class ActiviteController {
             return ResponseEntity.notFound().build();
         }
     }
-
-
 }
