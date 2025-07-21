@@ -16,7 +16,8 @@ public class SiteService {
   private final SiteRepository siteRepository;
   private final EntrepriseService
       entrepriseService; // TODO on ne travaille pas avec enterpriseRepository parceque chacun sa
-                         // responsabilité
+
+  // responsabilité
 
   public SiteService(SiteRepository siteRepository, EntrepriseService entrepriseService) {
     this.siteRepository = siteRepository;
