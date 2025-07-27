@@ -1,6 +1,7 @@
 package com.example.carbemi;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.example.carbemi.dto.FacteurEmissionCreateDTO;
 import com.example.carbemi.dto.FacteurEmissionDTO;
@@ -15,6 +16,7 @@ import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.http.*;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.web.client.HttpClientErrorException;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
 @ActiveProfiles("test")
@@ -34,7 +36,7 @@ public class FacteurEmissionIntegrationTest {
     dto.setRatio(new BigDecimal("2.68"));
 
     ResponseEntity<FacteurEmissionDTO> response =
-        restTemplate.postForEntity(baseUrl, dto, FacteurEmissionDTO.class);
+            restTemplate.postForEntity(baseUrl, dto, FacteurEmissionDTO.class);
     assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
     assertThat(response.getBody()).isNotNull();
     return response.getBody();
@@ -42,13 +44,14 @@ public class FacteurEmissionIntegrationTest {
 
   private FacteurEmission createFacteurEmission() {
     return facteurEmissionRepo.save(
-        new FacteurEmission("Diesel", "Transport", "kgCO2e/L", new BigDecimal("2.68")));
+            new FacteurEmission("Diesel", "Transport", "kgCO2e/L", new BigDecimal("2.68")));
   }
 
   public FacteurEmissionDTO getFacteurById(Long id) {
     ResponseEntity<FacteurEmissionDTO> response =
-        restTemplate.getForEntity(baseUrl + "/" + id, FacteurEmissionDTO.class);
+            restTemplate.getForEntity(baseUrl + "/" + id, FacteurEmissionDTO.class);
     assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+    assertThat(response.getBody()).isNotNull();
     return response.getBody();
   }
 
@@ -62,47 +65,21 @@ public class FacteurEmissionIntegrationTest {
     HttpEntity<FacteurEmissionDTO> request = new HttpEntity<>(dto, headers);
 
     ResponseEntity<FacteurEmissionDTO> response =
-        restTemplate.exchange(
-            baseUrl + "/" + dto.getId(), HttpMethod.PUT, request, FacteurEmissionDTO.class);
+            restTemplate.exchange(
+                    baseUrl + "/" + dto.getId(), HttpMethod.PUT, request, FacteurEmissionDTO.class);
 
     assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+    assertThat(response.getBody()).isNotNull();
     return response.getBody();
   }
 
   public FacteurEmissionDTO[] getAllFacteurs() {
     ResponseEntity<FacteurEmissionDTO[]> response =
-        restTemplate.getForEntity(baseUrl, FacteurEmissionDTO[].class);
+            restTemplate.getForEntity(baseUrl, FacteurEmissionDTO[].class);
     assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+    assertThat(response.getBody()).isNotNull();
 
-    FacteurEmissionDTO[] list = response.getBody();
-
-    System.out.println("======= Liste des Facteurs d'Émission =======");
-    if (list != null) {
-      for (FacteurEmissionDTO f : list) {
-        System.out.println(
-            "ID     : "
-                + f.getId()
-                + "\n"
-                + "Nom    : "
-                + f.getNom()
-                + "\n"
-                + "Source : "
-                + f.getSource()
-                + "\n"
-                + "Unité  : "
-                + f.getUnite()
-                + "\n"
-                + "Ratio  : "
-                + f.getRatio()
-                + "\n"
-                + "--------------------------------------------");
-      }
-    } else {
-      System.out.println("❌ Aucun facteur trouvé.");
-    }
-    System.out.println("==============================================");
-
-    return list;
+    return response.getBody();
   }
 
   public void deleteFacteur(Long id) {
@@ -112,14 +89,15 @@ public class FacteurEmissionIntegrationTest {
     assertThat(response.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
   }
 
-  // Tests unitaires indépendants :
+  // ========== TESTS ==========
 
   @Test
-  void testCreate() throws InterruptedException {
+  void testCreate() {
     FacteurEmissionDTO created = createFacteur();
 
     Optional<FacteurEmission> facteurOpt = facteurEmissionRepo.findById(created.getId());
     assertThat(facteurOpt).isPresent();
+
     FacteurEmission facteur = facteurOpt.get();
     assertThat(facteur.getNom()).isEqualTo(created.getNom());
     assertThat(facteur.getRatio()).isEqualTo(created.getRatio());
@@ -131,51 +109,87 @@ public class FacteurEmissionIntegrationTest {
   void testGetById() {
     FacteurEmissionDTO created = createFacteur();
     FacteurEmissionDTO found = getFacteurById(created.getId());
-    System.out.println(
-        "====== FacteurEmissionDTO ======\n"
-            + "ID     : "
-            + created.getId()
-            + "\n"
-            + "Nom    : "
-            + found.getNom()
-            + "\n"
-            + "Source : "
-            + found.getSource()
-            + "\n"
-            + "Unité  : "
-            + found.getUnite()
-            + "\n"
-            + "Ratio  : "
-            + found.getRatio()
-            + "\n"
-            + "================================");
+
+    assertThat(found).isNotNull();
     assertThat(found.getNom()).isEqualTo("Diesel");
+    assertThat(found.getId()).isEqualTo(created.getId());
   }
 
   @Test
-  void testUpdate() throws InterruptedException {
+  void testGetById_NotFound() {
+    Long nonExistingId = 9999L;
+    HttpClientErrorException ex =
+            assertThrows(
+                    HttpClientErrorException.class,
+                    () -> restTemplate.getForEntity(baseUrl + "/" + nonExistingId, FacteurEmissionDTO.class));
+    assertThat(ex.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
+  }
+
+  @Test
+  void testUpdate() {
     FacteurEmissionDTO created = createFacteur();
     FacteurEmissionDTO updated = updateFacteur(created);
+
+    assertThat(updated).isNotNull();
     assertThat(updated.getNom()).isEqualTo("Diesel Updated");
-    System.out.println(
-        "Tu peux consulter la H2 Console maintenant sur http://localhost:8080/h2-console");
-    // 5 minute
+    assertThat(updated.getSource()).isEqualTo("Transport routier");
+    assertThat(updated.getRatio()).isEqualTo(new BigDecimal("2.80"));
   }
 
   @Test
-  void testGetAll() throws InterruptedException {
+  void testUpdate_NotFound() {
+    Long nonExistingId = 9999L;
+    FacteurEmissionDTO dto = new FacteurEmissionDTO();
+    dto.setId(nonExistingId);
+    dto.setNom("NonExisting");
+    dto.setSource("None");
+    dto.setUnite("unit");
+    dto.setRatio(new BigDecimal("0.0"));
+
+    HttpHeaders headers = new HttpHeaders();
+    headers.setContentType(MediaType.APPLICATION_JSON);
+    HttpEntity<FacteurEmissionDTO> request = new HttpEntity<>(dto, headers);
+
+    HttpClientErrorException ex =
+            assertThrows(
+                    HttpClientErrorException.class,
+                    () ->
+                            restTemplate.exchange(
+                                    baseUrl + "/" + nonExistingId, HttpMethod.PUT, request, FacteurEmissionDTO.class));
+    assertThat(ex.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
+  }
+
+  @Test
+  void testGetAll() {
     createFacteurEmission();
     createFacteurEmission();
+
     FacteurEmissionDTO[] all = getAllFacteurs();
+    assertThat(all).isNotNull();
     assertThat(all.length).isEqualTo(2);
   }
 
   @Test
-  void testDelete() throws InterruptedException {
+  void testDelete() {
     FacteurEmissionDTO created = createFacteur();
     deleteFacteur(created.getId());
-    System.out.println(
-        "Tu peux consulter la H2 Console maintenant sur http://localhost:{port}/h2-console");
-    // 5 minute
+
+    Optional<FacteurEmission> facteur = facteurEmissionRepo.findById(created.getId());
+    assertThat(facteur).isEmpty();
+  }
+
+  @Test
+  void testDelete_NotFound() {
+    Long nonExistingId = 9999L;
+    HttpClientErrorException ex =
+            assertThrows(
+                    HttpClientErrorException.class,
+                    () -> restTemplate.delete(baseUrl + "/" + nonExistingId));
+    // Optional: verify GET also returns 404 after attempted delete on non-existing
+    HttpClientErrorException getEx =
+            assertThrows(
+                    HttpClientErrorException.class,
+                    () -> restTemplate.getForEntity(baseUrl + "/" + nonExistingId, FacteurEmissionDTO.class));
+    assertThat(getEx.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
   }
 }

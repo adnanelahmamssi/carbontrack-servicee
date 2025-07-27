@@ -1,0 +1,69 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="HP (generated)" id="1753031648552-1">
+        <createTable tableName="activite">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="activitePK"/>
+            </column>
+            <column name="date" type="date"/>
+            <column name="type" type="VARCHAR(255)"/>
+            <column name="unite" type="VARCHAR(255)"/>
+            <column name="valeur" type="numeric(38, 2)"/>
+            <column name="facteur_emission_id" type="BIGINT"/>
+            <column name="site_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="HP (generated)" id="1753031648552-2">
+        <createTable tableName="entreprise">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="entreprisePK"/>
+            </column>
+            <column name="nom" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="HP (generated)" id="1753031648552-3">
+        <createTable tableName="facteur_emission">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="facteur_emissionPK"/>
+            </column>
+            <column name="nom" type="VARCHAR(255)"/>
+            <column name="ratio" type="numeric(38, 2)"/>
+            <column name="source" type="VARCHAR(255)"/>
+            <column name="unite" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="HP (generated)" id="1753031648552-4">
+        <createTable tableName="rapport_mensuel">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="rapport_mensuelPK"/>
+            </column>
+            <column name="mois" type="date">
+                <constraints nullable="false"/>
+            </column>
+            <column name="total_co2" type="numeric(10, 2)"/>
+            <column name="entreprise_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="HP (generated)" id="1753031648552-5">
+        <createTable tableName="site">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="sitePK"/>
+            </column>
+            <column name="adresse" type="VARCHAR(255)"/>
+            <column name="nom" type="VARCHAR(255)"/>
+            <column name="entreprise_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="HP (generated)" id="1753031648552-6">
+        <addForeignKeyConstraint baseColumnNames="site_id" baseTableName="activite" constraintName="FKc6da9cthlc1l5qy6lk581gruj" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="site" validate="true"/>
+    </changeSet>
+    <changeSet author="HP (generated)" id="1753031648552-7">
+        <addForeignKeyConstraint baseColumnNames="facteur_emission_id" baseTableName="activite" constraintName="FKe5k37lfcmq3hvc68tg25fofqi" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="facteur_emission" validate="true"/>
+    </changeSet>
+    <changeSet author="HP (generated)" id="1753031648552-8">
+        <addForeignKeyConstraint baseColumnNames="entreprise_id" baseTableName="rapport_mensuel" constraintName="FKq7abcgv3ac0kp048w52vq3xoj" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="entreprise" validate="true"/>
+    </changeSet>
+    <changeSet author="HP (generated)" id="1753031648552-9">
+        <addForeignKeyConstraint baseColumnNames="entreprise_id" baseTableName="site" constraintName="FKtfxuteifapbyijqoqn86xpnl8" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="entreprise" validate="true"/>
+    </changeSet>
+</databaseChangeLog>
