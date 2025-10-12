@@ -1,7 +1,6 @@
-<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
-                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
-    <changeSet author="ayoub (generated)" id="1752529918752-4">
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="HP (generated)" id="1754073499094-4">
         <createTable tableName="site">
             <column name="id" type="UUID">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="sitePK"/>
@@ -10,9 +9,5 @@
             <column name="nom" type="VARCHAR(255)"/>
             <column name="entreprise_id" type="UUID"/>
         </createTable>
-    </changeSet>
-
-    <changeSet author="ayoub (generated)" id="1752529918752-7">
-        <addForeignKeyConstraint baseColumnNames="entreprise_id" baseTableName="site" constraintName="FKtfxuteifapbyijqoqn86xpnl8" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="entreprise" validate="true"/>
     </changeSet>
 </databaseChangeLog>

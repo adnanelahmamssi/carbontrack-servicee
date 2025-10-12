@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+    http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="rapport_mensuel" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="f81d4fae-7dec-11d0-a765-00a0c91e6bf6"
+>
+
+    <parameter name="mois" class="java.lang.String"/>
+    <parameter name="entrepriseNom" class="java.lang.String"/>
+    <parameter name="totalCO2" class="java.lang.String"/>
+
+    <title>
+        <band height="100">
+            <staticText>
+                <reportElement x="0" y="0" width="555" height="30"/>
+                <textElement>
+                    <font size="18" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Rapport Mensuel d'Émissions CO2]]></text>
+            </staticText>
+        </band>
+    </title>
+
+    <detail>
+        <band height="200">
+            <textField>
+                <reportElement x="0" y="40" width="555" height="20"/>
+                <textFieldExpression><![CDATA["Mois : " + $P{mois}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="0" y="70" width="555" height="20"/>
+                <textFieldExpression><![CDATA["Entreprise : " + $P{entrepriseNom}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="0" y="100" width="555" height="20"/>
+                <textFieldExpression><![CDATA["Total CO2 : " + $P{totalCO2} + " kw"]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+</jasperReport>

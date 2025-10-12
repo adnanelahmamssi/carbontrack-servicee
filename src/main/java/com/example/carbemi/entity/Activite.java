@@ -20,13 +20,12 @@ public class Activite {
   private BigDecimal valeur;
   private LocalDate date;
 
+  @Column(name = "facteur_emission_id")
+  private Long facteurEmissionId;
+
   @ManyToOne
   @JoinColumn(name = "site_id")
   private Site site;
-
-  @ManyToOne
-  @JoinColumn(name = "facteur_emission_id")
-  private FacteurEmission facteurEmission;
 
   public Activite() {}
 
@@ -37,22 +36,22 @@ public class Activite {
       BigDecimal valeur,
       LocalDate localDate,
       Site site,
-      FacteurEmission facteurEmission) {
+      Long facteurEmissionId) {
     this.id = id;
     this.type = type;
     this.unite = unite;
     this.valeur = valeur;
     this.date = localDate;
     this.site = site;
-    this.facteurEmission = facteurEmission;
+    this.facteurEmissionId = facteurEmissionId;
   }
 
-  public FacteurEmission getFacteurEmission() {
-    return facteurEmission;
+  public Long getFacteurEmissionId() {
+    return facteurEmissionId;
   }
 
-  public void setFacteurEmission(FacteurEmission facteurEmission) {
-    this.facteurEmission = facteurEmission;
+  public void setFacteurEmissionId(Long facteurEmissionId) {
+    this.facteurEmissionId = facteurEmissionId;
   }
 
   public Site getSite() {

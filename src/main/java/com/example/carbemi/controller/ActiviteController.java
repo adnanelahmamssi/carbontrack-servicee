@@ -1,5 +1,6 @@
 package com.example.carbemi.controller;
 
+import com.example.carbemi.client.FacteurEmissionClient;
 import com.example.carbemi.dto.ActiviteCreateDTO;
 import com.example.carbemi.dto.ActiviteDTO;
 import com.example.carbemi.entity.Activite;
@@ -19,10 +20,12 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/v1/activites")
 public class ActiviteController {
   private final ActiviteService activiteService;
+  private final FacteurEmissionClient client;
 
   @Autowired
-  public ActiviteController(ActiviteService activiteService) {
+  public ActiviteController(ActiviteService activiteService, FacteurEmissionClient client) {
     this.activiteService = activiteService;
+    this.client = client;
   }
 
   @GetMapping
@@ -30,6 +33,11 @@ public class ActiviteController {
     return activiteService.getAllActivites().stream()
         .map(ActiviteMapper::toDTO)
         .collect(Collectors.toList());
+  }
+
+  @GetMapping("/facteur-exists/{id}")
+  public ResponseEntity<Boolean> checkFacteurExists(@PathVariable Long id) {
+    return ResponseEntity.ok(client.existsById(id));
   }
 
   @GetMapping("/{id}")

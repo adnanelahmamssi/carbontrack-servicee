@@ -6,7 +6,8 @@
 
     <include file="db/changelog/01-create-entreprise.xml"/>
     <include file="db/changelog/02-create-site.xml"/>
-    <include file="db/changelog/03-create-facteur-emission.xml"/>
-    <include file="db/changelog/04-create-activite.xml"/>
-    <include file="db/changelog/05-create-rapport-mensuel.xml"/>
+    <include file="/db/changelog/03-create-activite.xml"/>
+    <include file="/db/changelog/04-create-rapport-mensuel.xml"/>
+    <include file="/db/changelog/05-create-seuil-alerte.xml"/>
+    <include file="/db/changelog/06-create-alerte.xml"/>
 </databaseChangeLog>

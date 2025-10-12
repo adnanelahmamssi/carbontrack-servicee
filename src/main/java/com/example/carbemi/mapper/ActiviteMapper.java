@@ -13,11 +13,9 @@ public class ActiviteMapper {
     dto.setUnite(activite.getUnite());
     dto.setValeur(activite.getValeur());
     dto.setDate(activite.getDate());
+    dto.setFacteurEmissionId(activite.getFacteurEmissionId());
     if (activite.getSite() != null) {
       dto.setSiteId(activite.getSite().getId());
-    }
-    if (activite.getFacteurEmission() != null) {
-      dto.setFacteurEmissionId(activite.getFacteurEmission().getId());
     }
     return dto;
   }
@@ -42,6 +40,7 @@ public class ActiviteMapper {
     activite.setUnite(dto.getUnite());
     activite.setValeur(dto.getValeur());
     activite.setDate(dto.getDate());
+    activite.setFacteurEmissionId(dto.getFacteurEmissionId());
     return activite;
   }
 }

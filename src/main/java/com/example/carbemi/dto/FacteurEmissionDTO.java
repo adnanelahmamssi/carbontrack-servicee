@@ -1,31 +1,18 @@
-package com.example.carbemi.dto;
+package com.example.carbemi.client.dto;
 
-import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 
 public class FacteurEmissionDTO {
-
   private Long id;
-
-  @NotBlank(message = "Le nom est obligatoire")
-  private String nom;
-
-  @NotBlank(message = "La source est obligatoire")
-  private String source;
-
-  @NotBlank(message = "L'unité est obligatoire")
+  private String type;
   private String unite;
-
-  @NotNull(message = "Le ratio est obligatoire")
-  @DecimalMin(value = "0.0", inclusive = false, message = "Le ratio doit être positif")
   private BigDecimal ratio;
 
   public FacteurEmissionDTO() {}
 
-  public FacteurEmissionDTO(Long id, String nom, String source, String unite, BigDecimal ratio) {
+  public FacteurEmissionDTO(Long id, String type, String unite, BigDecimal ratio) {
     this.id = id;
-    this.nom = nom;
-    this.source = source;
+    this.type = type;
     this.unite = unite;
     this.ratio = ratio;
   }
@@ -38,20 +25,12 @@ public class FacteurEmissionDTO {
     this.id = id;
   }
 
-  public String getNom() {
-    return nom;
+  public String getType() {
+    return type;
   }
 
-  public void setNom(String nom) {
-    this.nom = nom;
-  }
-
-  public String getSource() {
-    return source;
-  }
-
-  public void setSource(String source) {
-    this.source = source;
+  public void setType(String type) {
+    this.type = type;
   }
 
   public String getUnite() {
